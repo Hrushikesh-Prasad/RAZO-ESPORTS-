@@ -17,9 +17,14 @@
                             600: '#CA8A04',
                             metallic: '#D4AF37'
                         },
-                        darkBg: '#09090b',
-                        cardBg: '#121216',
+                        darkBg: '#050507',
+                        cardBg: '#0f0f13',
+                        cardHover: '#17171c',
                         royalPurple: '#3b0764'
+                    },
+                    boxShadow: {
+                        'neon': '0 0 25px rgba(234, 179, 8, 0.25)',
+                        'neon-strong': '0 0 35px rgba(234, 179, 8, 0.4)'
                     }
                 }
             }
@@ -27,228 +32,363 @@
     </script>
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+    </style>
 </head>
-<body class="bg-darkBg text-gray-100 font-sans selection:bg-gold-500 selection:text-black">
+<body class="bg-darkBg text-gray-100 selection:bg-gold-500 selection:text-black antialiased">
+
+    <!-- TOP NOTIFICATION BANNER -->
+    <div class="bg-gradient-to-r from-royalPurple via-yellow-600 to-royalPurple text-black text-xs font-black py-2 px-4 text-center tracking-widest uppercase">
+        <i class="fa-solid fa-bolt mr-2"></i> New Jersey Drop Live Now • Follow Instagram <a href="https://instagram.com/razo_esp" target="_blank" class="underline hover:text-white">@razo_esp</a>[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)
+    </div>
 
     <!-- HEADER / NAVBAR -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-darkBg/90 backdrop-blur-md border-b border-gold-500/20">
+    <header class="sticky top-0 z-50 bg-darkBg/80 backdrop-blur-xl border-b border-gold-500/20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-full border border-gold-500 overflow-hidden flex items-center justify-center bg-black">
-                    <!-- Logo represented via icon/placeholder or asset link -->
+            <div class="flex items-center space-x-3 group cursor-pointer" onclick="window.scrollTo(0,0)">
+                <div class="w-11 h-11 rounded-xl border-2 border-gold-500 overflow-hidden flex items-center justify-center bg-black shadow-neon group-hover:scale-105 transition">
                     <i class="fa-solid fa-chess-knight text-gold-500 text-xl"></i>
                 </div>
-                <span class="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-gold-500 to-yellow-200">
-                    RAZO ESPORTS
-                </span>
+                <div>
+                    <span class="text-xl font-black font-orbitron tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-gold-500 to-yellow-200">
+                        RAZO ESPORTS
+                    </span>
+                    <span class="block text-[10px] text-gold-400/70 tracking-widest uppercase font-bold">razoesports.com</span>[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)
+                </div>
             </div>
             
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold tracking-wide">
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-bold tracking-wider">
                 <a href="#home" class="hover:text-gold-400 transition">HOME</a>
+                <a href="#schedule" class="hover:text-gold-400 transition">MATCHES</a>
                 <a href="#updates" class="hover:text-gold-400 transition">UPDATES</a>
                 <a href="#roster" class="hover:text-gold-400 transition">ROSTER</a>
                 <a href="#partners" class="hover:text-gold-400 transition">PARTNERS</a>
-                <a href="#sponsors" class="bg-gradient-to-r from-gold-500 to-yellow-600 text-black px-5 py-2.5 rounded-sm font-bold hover:brightness-110 transition shadow-lg shadow-gold-500/20">
+                <a href="#sponsors" class="bg-gradient-to-r from-gold-500 to-yellow-600 text-black px-6 py-2.5 rounded-lg font-black hover:brightness-110 transition shadow-neon">
                     SPONSOR US
                 </a>
             </nav>
 
             <button id="mobile-menu-btn" class="md:hidden text-gold-500 text-2xl focus:outline-none">
-                <i class="fa-solid fa-bars"></i>
+                <i class="fa-solid fa-bars-staggered"></i>
             </button>
         </div>
         <!-- Mobile Nav Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cardBg border-b border-gold-500/20 px-4 pt-2 pb-4 space-y-3">
+        <div id="mobile-menu" class="hidden md:hidden bg-cardBg border-b border-gold-500/20 px-6 py-4 space-y-4 font-bold tracking-wider">
             <a href="#home" class="block py-2 hover:text-gold-400">HOME</a>
+            <a href="#schedule" class="block py-2 hover:text-gold-400">MATCHES</a>
             <a href="#updates" class="block py-2 hover:text-gold-400">UPDATES</a>
             <a href="#roster" class="block py-2 hover:text-gold-400">ROSTER</a>
             <a href="#partners" class="block py-2 hover:text-gold-400">PARTNERS</a>
-            <a href="#sponsors" class="block text-center bg-gold-500 text-black py-2.5 font-bold rounded-sm">SPONSOR US</a>
+            <a href="#sponsors" class="block text-center bg-gold-500 text-black py-3 rounded-lg font-black">SPONSOR US</a>
         </div>
     </header>
 
     <!-- HERO SECTION -->
-    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-royalPurple/30 via-darkBg to-darkBg">
-        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-500/30 bg-gold-500/10 text-gold-400 text-xs font-bold tracking-widest uppercase mb-6 animate-pulse">
-                <i class="fa-solid fa-crown"></i> Crowned For Glory
+    <section id="home" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-royalPurple/40 via-darkBg to-darkBg pt-12 pb-20">
+        <!-- Glow Orbs -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold-500/40 bg-gold-500/10 text-gold-400 text-xs font-black tracking-widest uppercase mb-8 shadow-neon">
+                <i class="fa-solid fa-crown text-gold-400"></i> ELITE COMPETITIVE GAMING ORGANIZATION
             </div>
-            <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight mb-6">
-                DOMINATE THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-gold-500 to-yellow-200">ARENA</span>
+            <h1 class="text-5xl sm:text-7xl lg:text-9xl font-black font-orbitron tracking-tight mb-6 uppercase">
+                DOMINATE THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-gold-500 to-yellow-200 drop-shadow-[0_0_35px_rgba(234,179,8,0.3)]">ARENA</span>
             </h1>
-            <p class="max-w-2xl mx-auto text-gray-400 text-lg sm:text-xl mb-10">
-                Welcome to <strong class="text-white">Razo eSports</strong>[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span). Precision, strategy, and elite execution. Built to conquer tournaments and partner with world-class brands.
+            <p class="max-w-2xl mx-auto text-gray-400 text-lg sm:text-xl mb-10 font-medium">
+                Welcome to <strong class="text-white">Razo eSports</strong>[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span). Built on precision, regal discipline, and elite execution to conquer global tournaments.
             </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#updates" class="w-full sm:w-auto px-8 py-4 bg-gold-500 text-black font-extrabold rounded-sm tracking-wider hover:bg-gold-400 transition shadow-xl shadow-gold-500/20">
-                    LATEST UPDATES
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+                <a href="#sponsors" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold-500 to-yellow-600 text-black font-black font-orbitron tracking-wider rounded-xl hover:brightness-110 transition shadow-neon-strong">
+                    BECOME A SPONSOR
                 </a>
-                <a href="#sponsors" class="w-full sm:w-auto px-8 py-4 border border-gold-500/50 hover:bg-gold-500/10 text-gold-400 font-extrabold rounded-sm tracking-wider transition">
-                    PARTNERSHIP INQUIRIES
+                <a href="#schedule" class="w-full sm:w-auto px-8 py-4 bg-cardBg border border-gold-500/40 hover:bg-gold-500/10 text-gold-400 font-black font-orbitron tracking-wider rounded-xl transition">
+                    VIEW MATCH SCHEDULE
                 </a>
+            </div>
+
+            <!-- Quick Stats Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-20 pt-10 border-t border-gold-500/20 text-left">
+                <div class="bg-cardBg/50 p-4 rounded-xl border border-gold-500/10">
+                    <span class="block text-3xl sm:text-4xl font-black font-orbitron text-gold-400">14+</span>
+                    <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Tournaments Won</span>
+                </div>
+                <div class="bg-cardBg/50 p-4 rounded-xl border border-gold-500/10">
+                    <span class="block text-3xl sm:text-4xl font-black font-orbitron text-gold-400">100%</span>
+                    <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Dedication & Drive</span>
+                </div>
+                <div class="bg-cardBg/50 p-4 rounded-xl border border-gold-500/10">
+                    <span class="block text-3xl sm:text-4xl font-black font-orbitron text-gold-400">#18</span>
+                    <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Star Lineup Tag</span>[span_6](start_span)[span_6](end_span)
+                </div>
+                <div class="bg-cardBg/50 p-4 rounded-xl border border-gold-500/10">
+                    <span class="block text-3xl sm:text-4xl font-black font-orbitron text-gold-400">24/7</span>
+                    <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">Competitive Focus</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- LIVE MATCH UPDATES SECTION -->
-    <section id="updates" class="py-24 bg-cardBg/50 border-t border-b border-gold-500/10">
+    <!-- LIVE MATCH SCHEDULE & COUNTDOWN SECTION -->
+    <section id="schedule" class="py-24 bg-cardBg/30 border-t border-b border-gold-500/10 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
                 <div>
-                    <span class="text-gold-500 font-bold tracking-widest text-sm uppercase">NEWS & FIXTURES</span>
-                    <h2 class="text-3xl sm:text-4xl font-black mt-1">TEAM UPDATES & MATCHES</h2>
+                    <span class="text-gold-500 font-bold tracking-widest text-sm uppercase font-orbitron">BATTLE FIXTURES</span>
+                    <h2 class="text-3xl sm:text-4xl font-black font-orbitron mt-1">UPCOMING MATCH SCHEDULE</h2>
                 </div>
                 <div class="mt-4 md:mt-0 text-gray-400 text-sm">
-                    Follow our journey on Instagram <a href="https://instagram.com/razo_esp" target="_blank" class="text-gold-400 font-semibold hover:underline">@razo_esp</a>[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span)
+                    Live broadcasts streamed via official partners.
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Match Card 1 -->
+                <div class="bg-cardBg border-2 border-gold-500/40 rounded-2xl p-6 sm:p-8 relative overflow-hidden group hover:border-gold-500 transition shadow-neon">
+                    <div class="absolute top-0 right-0 bg-gold-500 text-black text-xs font-black px-4 py-1.5 rounded-bl-xl font-orbitron">
+                        GRAND FINALS
+                    </div>
+                    <div class="flex items-center justify-between my-6">
+                        <div class="text-center w-1/3">
+                            <div class="w-16 h-16 mx-auto bg-gold-500/10 border border-gold-500 rounded-full flex items-center justify-center mb-2 shadow-neon">
+                                <i class="fa-solid fa-chess-knight text-gold-400 text-2xl"></i>
+                            </div>
+                            <h4 class="font-black font-orbitron text-lg text-white">RAZO ESPORTS</h4>[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)
+                            <span class="text-xs text-gold-400 font-bold">HOME TEAM</span>
+                        </div>
+                        <div class="text-center w-1/3">
+                            <span class="text-2xl font-black font-orbitron text-gray-500">VS</span>
+                            <span class="block text-xs text-gray-400 mt-1 font-bold">May 28, 2026 • 18:00 IST</span>
+                        </div>
+                        <div class="text-center w-1/3">
+                            <div class="w-16 h-16 mx-auto bg-purple-900/30 border border-purple-500 rounded-full flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-shield text-purple-400 text-2xl"></i>
+                            </div>
+                            <h4 class="font-black font-orbitron text-lg text-white">PHANTOM X</h4>
+                            <span class="text-xs text-purple-400 font-bold">CHALLENGER</span>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-800 pt-4 flex items-center justify-between text-xs text-gray-400">
+                        <span>Tournament: Crown Series Championship</span>
+                        <span class="text-gold-400 font-bold">BO5 Series</span>
+                    </div>
+                </div>
+
+                <!-- Match Card 2 -->
+                <div class="bg-cardBg border border-gold-500/20 rounded-2xl p-6 sm:p-8 relative overflow-hidden group hover:border-gold-500/60 transition">
+                    <div class="absolute top-0 right-0 bg-purple-900/60 text-purple-300 text-xs font-black px-4 py-1.5 rounded-bl-xl font-orbitron border-l border-b border-purple-500/30">
+                        SEMIFINALS
+                    </div>
+                    <div class="flex items-center justify-between my-6">
+                        <div class="text-center w-1/3">
+                            <div class="w-16 h-16 mx-auto bg-gold-500/10 border border-gold-500 rounded-full flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-chess-knight text-gold-400 text-2xl"></i>
+                            </div>
+                            <h4 class="font-black font-orbitron text-lg text-white">RAZO ESPORTS</h4>[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span)
+                            <span class="text-xs text-gold-400 font-bold">HOME TEAM</span>
+                        </div>
+                        <div class="text-center w-1/3">
+                            <span class="text-2xl font-black font-orbitron text-gray-500">VS</span>
+                            <span class="block text-xs text-gray-400 mt-1 font-bold">June 02, 2026 • 20:30 IST</span>
+                        </div>
+                        <div class="text-center w-1/3">
+                            <div class="w-16 h-16 mx-auto bg-gray-800 border border-gray-600 rounded-full flex items-center justify-center mb-2">
+                                <i class="fa-solid fa-dragon text-gray-300 text-2xl"></i>
+                            </div>
+                            <h4 class="font-black font-orbitron text-lg text-white">DRACO SQUAD</h4>
+                            <span class="text-xs text-gray-400 font-bold">CHALLENGER</span>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-800 pt-4 flex items-center justify-between text-xs text-gray-400">
+                        <span>Tournament: Global Invitational Split</span>
+                        <span class="text-gold-400 font-bold">BO3 Series</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS & UPDATES SECTION -->
+    <section id="updates" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-gold-500 font-bold tracking-widest text-sm uppercase font-orbitron">NEWS & MEDIA</span>
+                    <h2 class="text-3xl sm:text-4xl font-black font-orbitron mt-1">LATEST TEAM UPDATES</h2>
+                </div>
+                <div class="mt-4 md:mt-0 text-gray-400 text-sm">
+                    Official updates also posted on <a href="https://instagram.com/razo_esp" target="_blank" class="text-gold-400 font-bold hover:underline">@razo_esp</a>[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span)
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Update Card 1 -->
-                <div class="bg-cardBg border border-gold-500/20 rounded-sm p-6 hover:border-gold-500/60 transition group">
-                    <span class="text-xs font-bold text-gold-400 bg-gold-500/10 px-2.5 py-1 rounded">TOURNAMENT WIN</span>
-                    <h3 class="text-xl font-bold mt-4 mb-2 group-hover:text-gold-400 transition">Crown Series Qualifier Champions</h3>
-                    <p class="text-gray-400 text-sm mb-4">Razo eSports secured 1st place in the regional qualifiers with an undefeated run in the grand finals.</p>
-                    <div class="text-xs text-gray-500 flex items-center justify-between border-t border-gray-800 pt-4">
-                        <span>May 18, 2026</span>
-                        <span class="text-gold-500">Read More →</span>
+                <!-- Update 1 -->
+                <div class="bg-cardBg border border-gold-500/20 rounded-2xl overflow-hidden hover:border-gold-500/60 transition group flex flex-col justify-between">
+                    <div class="p-6">
+                        <span class="text-xs font-black text-gold-400 bg-gold-500/10 px-3 py-1 rounded-full font-orbitron">VICTORY</span>
+                        <h3 class="text-xl font-bold font-orbitron mt-4 mb-3 group-hover:text-gold-400 transition">Crown Series Qualifier Champions</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Razo eSports secured 1st place in the regional qualifiers with an undefeated run in the grand finals.</p>
+                    </div>
+                    <div class="px-6 py-4 bg-darkBg/60 border-t border-gray-800 flex items-center justify-between text-xs text-gray-500">
+                        <span>May 18, 2026</span>[span_13](start_span)[span_13](end_span)
+                        <span class="text-gold-400 font-bold">Read Article →</span>
                     </div>
                 </div>
 
-                <!-- Update Card 2 -->
-                <div class="bg-cardBg border border-gold-500/20 rounded-sm p-6 hover:border-gold-500/60 transition group">
-                    <span class="text-xs font-bold text-royalPurple bg-purple-400/20 px-2.5 py-1 rounded text-purple-300">ROSTER UPDATE</span>
-                    <h3 class="text-xl font-bold mt-4 mb-2 group-hover:text-gold-400 transition">Announcing King_Mds #18</h3>
-                    <p class="text-gray-400 text-sm mb-4">Welcoming our star player to the official active lineup for the upcoming global championship split.</p>
-                    <div class="text-xs text-gray-500 flex items-center justify-between border-t border-gray-800 pt-4">
-                        <span>May 12, 2026</span>
-                        <span class="text-gold-500">Read More →</span>
+                <!-- Update 2 -->
+                <div class="bg-cardBg border border-gold-500/20 rounded-2xl overflow-hidden hover:border-gold-500/60 transition group flex flex-col justify-between">
+                    <div class="p-6">
+                        <span class="text-xs font-black text-purple-300 bg-purple-900/30 px-3 py-1 rounded-full font-orbitron border border-purple-500/30">ROSTER</span>
+                        <h3 class="text-xl font-bold font-orbitron mt-4 mb-3 group-hover:text-gold-400 transition">Announcing King_Mds #18</h3>[span_14](start_span)[span_14](end_span)
+                        <p class="text-gray-400 text-sm leading-relaxed">Welcoming our star player to the official active lineup for the upcoming global championship split.</p>
+                    </div>
+                    <div class="px-6 py-4 bg-darkBg/60 border-t border-gray-800 flex items-center justify-between text-xs text-gray-500">
+                        <span>May 12, 2026</span>[span_15](start_span)[span_15](end_span)
+                        <span class="text-gold-400 font-bold">Read Article →</span>
                     </div>
                 </div>
 
-                <!-- Update Card 3 -->
-                <div class="bg-cardBg border border-gold-500/20 rounded-sm p-6 hover:border-gold-500/60 transition group">
-                    <span class="text-xs font-bold text-gold-400 bg-gold-500/10 px-2.5 py-1 rounded">PARTNERSHIP</span>
-                    <h3 class="text-xl font-bold mt-4 mb-2 group-hover:text-gold-400 transition">New Jersey Drop & Merch Line</h3>
-                    <p class="text-gray-400 text-sm mb-4">Our custom gold-threaded black and purple jerseys are now live for supporters and community members.</p>
-                    <div class="text-xs text-gray-500 flex items-center justify-between border-t border-gray-800 pt-4">
-                        <span>May 05, 2026</span>
-                        <span class="text-gold-500">Read More →</span>
+                <!-- Update 3 -->
+                <div class="bg-cardBg border border-gold-500/20 rounded-2xl overflow-hidden hover:border-gold-500/60 transition group flex flex-col justify-between">
+                    <div class="p-6">
+                        <span class="text-xs font-black text-gold-400 bg-gold-500/10 px-3 py-1 rounded-full font-orbitron">MERCHANDISE</span>
+                        <h3 class="text-xl font-bold font-orbitron mt-4 mb-3 group-hover:text-gold-400 transition">New Jersey Drop & Merch Line</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Our custom gold-threaded black and purple jerseys are now live for supporters and community members.</p>
+                    </div>
+                    <div class="px-6 py-4 bg-darkBg/60 border-t border-gray-800 flex items-center justify-between text-xs text-gray-500">
+                        <span>May 05, 2026</span>[span_16](start_span)[span_16](end_span)
+                        <span class="text-gold-400 font-bold">Read Article →</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ROSTER SECTION -->
-    <section id="roster" class="py-24">
+    <!-- ROSTER / LINEUP SECTION -->
+    <section id="roster" class="py-24 bg-cardBg/30 border-t border-b border-gold-500/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
-            <span class="text-gold-500 font-bold tracking-widest text-sm uppercase">THE LINEUP</span>
-            <h2 class="text-3xl sm:text-4xl font-black mt-1">MEET THE SQUAD</h2>
+            <span class="text-gold-500 font-bold tracking-widest text-sm uppercase font-orbitron">THE SQUAD</span>
+            <h2 class="text-3xl sm:text-4xl font-black font-orbitron mt-1">ACTIVE ROSTER & LINEUP</h2>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Player Card -->
-            <div class="bg-cardBg border border-gold-500/30 rounded-sm overflow-hidden text-center group">
-                <div class="h-64 bg-gradient-to-b from-royalPurple/40 to-darkBg flex items-center justify-center relative overflow-hidden">
-                    <i class="fa-solid fa-user-ninja text-7xl text-gold-500/40 group-hover:scale-110 transition duration-300"></i>
-                    <span class="absolute top-3 right-3 bg-black/70 border border-gold-500 text-gold-400 text-xs font-black px-2 py-1">#18</span>
+            <!-- Player Card 1 -->
+            <div class="bg-cardBg border-2 border-gold-500/40 rounded-2xl overflow-hidden text-center group hover:border-gold-500 transition shadow-neon">
+                <div class="h-72 bg-gradient-to-b from-royalPurple/40 via-darkBg to-darkBg flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:12px_12px] opacity-20"></div>
+                    <i class="fa-solid fa-user-ninja text-8xl text-gold-500/40 group-hover:scale-110 transition duration-500"></i>
+                    <span class="absolute top-4 right-4 bg-black/80 border border-gold-500 text-gold-400 text-xs font-black px-3 py-1 rounded font-orbitron shadow-neon">#18</span>[span_17](start_span)[span_17](end_span)
                 </div>
-                <div class="p-6">
-                    <h3 class="text-2xl font-black text-white">KING_MDS</h3>
-                    <p class="text-gold-500 text-sm font-bold mb-3">Captain / Rifler</p>
-                    <div class="flex justify-center space-x-4 text-gray-400 text-sm">
-                        <a href="https://instagram.com/razo_esp" target="_blank" class="hover:text-gold-400"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                <div class="p-8">
+                    <h3 class="text-3xl font-black font-orbitron text-white">KING_MDS</h3>[span_18](start_span)[span_18](end_span)
+                    <p class="text-gold-500 text-sm font-bold mt-1 mb-6 font-orbitron tracking-wider">TEAM CAPTAIN / RIFLER</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="https://instagram.com/razo_esp" target="_blank" class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-black transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="mailto:razoesportsofficial@gmail.com" class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-black transition">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Additional Roster Slots Placeholder -->
-            <div class="bg-cardBg border border-gold-500/20 rounded-sm overflow-hidden text-center group flex flex-col items-center justify-center p-8">
-                <div class="w-16 h-16 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-500 text-2xl mb-4">
-                    <i class="fa-solid fa-plus"></i>
+            <!-- Player Slot 2 Placeholder -->
+            <div class="bg-cardBg/60 border border-gold-500/20 rounded-2xl overflow-hidden text-center flex flex-col items-center justify-center p-12 group hover:border-gold-500/40 transition">
+                <div class="w-20 h-20 rounded-2xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-500 text-3xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-user-plus"></i>
                 </div>
-                <h3 class="text-xl font-bold">Roster Slot</h3>
-                <p class="text-gray-500 text-sm mt-1">Active Player Roster Expansion</p>
+                <h3 class="text-xl font-bold font-orbitron">ROSTER SLOT</h3>
+                <p class="text-gray-500 text-sm mt-2">Active Lineup Expansion</p>
             </div>
 
-            <div class="bg-cardBg border border-gold-500/20 rounded-sm overflow-hidden text-center group flex flex-col items-center justify-center p-8">
-                <div class="w-16 h-16 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-500 text-2xl mb-4">
-                    <i class="fa-solid fa-plus"></i>
+            <!-- Player Slot 3 Placeholder -->
+            <div class="bg-cardBg/60 border border-gold-500/20 rounded-2xl overflow-hidden text-center flex flex-col items-center justify-center p-12 group hover:border-gold-500/40 transition">
+                <div class="w-20 h-20 rounded-2xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-500 text-3xl mb-6 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-user-plus"></i>
                 </div>
-                <h3 class="text-xl font-bold">Roster Slot</h3>
-                <p class="text-gray-500 text-sm mt-1">Active Player Roster Expansion</p>
+                <h3 class="text-xl font-bold font-orbitron">ROSTER SLOT</h3>
+                <p class="text-gray-500 text-sm mt-2">Active Lineup Expansion</p>
             </div>
         </div>
     </section>
 
-    <!-- PARTNERS / SPONSORS SHOWCASE -->
-    <section id="partners" class="py-16 bg-cardBg/30 border-t border-b border-gold-500/10">
+    <!-- PARTNERS / SPONSORS BANNER -->
+    <section id="partners" class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="text-gray-500 uppercase tracking-widest text-xs font-bold block mb-8">TRUSTED BY INDUSTRY GIANTS & PARTNERS</span>
-            <div class="flex flex-wrap items-center justify-center gap-12 opacity-70">
-                <div class="flex items-center gap-2 text-xl font-bold text-gray-400 tracking-wider">
-                    <i class="fa-solid fa-shield-halved text-gold-500"></i> RAZER PARTNER
+            <span class="text-gray-500 uppercase tracking-widest text-xs font-bold block mb-8 font-orbitron">TRUSTED BY INDUSTRY LEADERS & PARTNERS</span>
+            <div class="flex flex-wrap items-center justify-center gap-12 opacity-80">
+                <div class="flex items-center gap-3 text-xl font-black font-orbitron text-gray-300">
+                    <i class="fa-solid fa-shield-halved text-gold-500 text-2xl"></i> RAZER PARTNER
                 </div>
-                <div class="flex items-center gap-2 text-xl font-bold text-gray-400 tracking-wider">
-                    <i class="fa-solid fa-microchip text-gold-500"></i> NVIDIA GEFORCE
+                <div class="flex items-center gap-3 text-xl font-black font-orbitron text-gray-300">
+                    <i class="fa-solid fa-microchip text-gold-500 text-2xl"></i> NVIDIA GEFORCE
                 </div>
-                <div class="flex items-center gap-2 text-xl font-bold text-gray-400 tracking-wider">
-                    <i class="fa-solid fa-crown text-gold-500"></i> YOUR BRAND HERE
+                <div class="flex items-center gap-3 text-xl font-black font-orbitron text-gold-500">
+                    <i class="fa-solid fa-crown text-2xl"></i> YOUR BRAND HERE
                 </div>
             </div>
         </div>
     </section>
 
     <!-- SPONSORSHIP & PROMOTION SECTION -->
-    <section id="sponsors" class="py-24 relative overflow-hidden">
+    <section id="sponsors" class="py-24 relative overflow-hidden bg-gradient-to-b from-cardBg/20 to-darkBg">
+        <div class="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px] opacity-5"></div>
+
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="bg-cardBg border border-gold-500/40 p-8 sm:p-12 rounded-sm shadow-2xl relative">
-                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold-500 text-black px-4 py-1 text-xs font-extrabold uppercase tracking-widest">
+            <div class="bg-cardBg border-2 border-gold-500/50 p-8 sm:p-12 rounded-3xl shadow-2xl shadow-gold-500/10 relative">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold-500 text-black px-6 py-1.5 text-xs font-black uppercase tracking-widest font-orbitron rounded-full shadow-neon">
                     Partnership Portal
                 </div>
                 
                 <div class="text-center mb-10">
-                    <h2 class="text-3xl sm:text-4xl font-black mt-2">PARTNER WITH RAZO ESPORTS</h2>
-                    <p class="text-gray-400 text-sm mt-2">
-                        Elevate your brand alongside an elite competitive powerhouse. Direct business inquiries to <a href="mailto:razoesportsofficial@gmail.com" class="text-gold-400 underline">razoesportsofficial@gmail.com</a>[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span).
+                    <h2 class="text-3xl sm:text-5xl font-black font-orbitron mt-2">PARTNER WITH RAZO ESPORTS</h2>
+                    <p class="text-gray-400 text-sm sm:text-base mt-3">
+                        Elevate your brand with an elite competitive powerhouse. Contact our partnership team directly at <a href="mailto:razoesportsofficial@gmail.com" class="text-gold-400 font-bold underline">razoesportsofficial@gmail.com</a>[span_19](start_span)[span_19](end_span)[span_20](start_span)[span_20](end_span).
                     </p>
                 </div>
 
-                <!-- Sponsorship Inquiry Form -->
-                <form action="mailto:razoesportsofficial@gmail.com" method="POST" enctype="text/plain" class="space-y-6">
+                <!-- Interactive Sponsorship Form -->
+                <form id="sponsor-form" action="mailto:razoesportsofficial@gmail.com" method="POST" enctype="text/plain" class="space-y-6" onsubmit="handleFormSubmit(event)">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Your Name / Company</label>
-                            <input type="text" required class="w-full bg-darkBg border border-gold-500/30 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-gold-500" placeholder="e.g. John Doe / BrandX">
+                            <label class="block text-xs font-black uppercase tracking-wider text-gold-400 mb-2 font-orbitron">Your Name / Company</label>
+                            <input type="text" id="name" required class="w-full bg-darkBg border border-gold-500/30 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-gold-500 transition" placeholder="e.g. John Doe / BrandX">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Business Email</label>
-                            <input type="email" required class="w-full bg-darkBg border border-gold-500/30 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-gold-500" placeholder="partners@brandx.com">
+                            <label class="block text-xs font-black uppercase tracking-wider text-gold-400 mb-2 font-orbitron">Business Email</label>
+                            <input type="email" id="email" required class="w-full bg-darkBg border border-gold-500/30 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-gold-500 transition" placeholder="partners@brandx.com">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Type of Partnership</label>
-                        <select class="w-full bg-darkBg border border-gold-500/30 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-gold-500">
+                        <label class="block text-xs font-black uppercase tracking-wider text-gold-400 mb-2 font-orbitron">Type of Partnership</label>
+                        <select id="partnership-type" class="w-full bg-darkBg border border-gold-500/30 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-gold-500 transition">
                             <option>Jersey & Apparel Branding</option>
                             <option>Tournament Banner / Logo Placement</option>
-                            <option>Instagram Social Media Promotion (@razo_esp)</option>
+                            <option>Instagram Social Media Promotion (@razo_esp)</option>[span_21](start_span)[span_21](end_span)[span_22](start_span)[span_22](end_span)
                             <option>Custom Product Sponsorship / Review</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">Proposal / Message</label>
-                        <textarea rows="4" required class="w-full bg-darkBg border border-gold-500/30 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-gold-500" placeholder="Tell us about your brand partnership goals..."></textarea>
+                        <label class="block text-xs font-black uppercase tracking-wider text-gold-400 mb-2 font-orbitron">Proposal / Message</label>
+                        <textarea id="message" rows="4" required class="w-full bg-darkBg border border-gold-500/30 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-gold-500 transition" placeholder="Tell us about your brand partnership goals..."></textarea>
                     </div>
-                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-gold-500 to-yellow-600 text-black font-black uppercase tracking-wider rounded-sm hover:brightness-110 transition shadow-lg shadow-gold-500/20">
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-gold-500 to-yellow-600 text-black font-black font-orbitron uppercase tracking-wider rounded-xl hover:brightness-110 transition shadow-neon-strong">
                         Submit Sponsorship Inquiry
                     </button>
                 </form>
 
+                <!-- Success Alert Box (Hidden Initially) -->
+                <div id="form-success-alert" class="hidden mt-6 p-4 bg-gold-500/10 border border-gold-500 text-gold-400 text-center rounded-xl font-bold">
+                    <i class="fa-solid fa-circle-check mr-2"></i> Inquiry prepared! Your email client has opened with your message addressed to razoesportsofficial@gmail.com[span_23](start_span)[span_23](end_span)[span_24](start_span)[span_24](end_span).
+                </div>
+
                 <div class="mt-8 text-center border-t border-gray-800 pt-6">
-                    <p class="text-xs text-gray-400">Want our official statistics & viewer demographics? Request our media kit via email at <span class="text-gold-400">razoesportsofficial@gmail.com</span>[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span).</p>
+                    <p class="text-xs text-gray-400">Need our complete media kit & viewer demographics? Request it directly at <span class="text-gold-400 font-bold">razoesportsofficial@gmail.com</span>[span_25](start_span)[span_25](end_span)[span_26](start_span)[span_26](end_span).</p>
                 </div>
             </div>
         </div>
@@ -257,26 +397,37 @@
     <!-- FOOTER -->
     <footer class="bg-cardBg border-t border-gold-500/20 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-                <span class="text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-yellow-200">
+            <div class="text-center md:text-left">
+                <span class="text-lg font-black font-orbitron text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-yellow-200">
                     RAZO ESPORTS
                 </span>
-                <p class="text-xs text-gray-500 mt-1">© 2026 razoesports.com[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span) All rights reserved.</p>
+                <p class="text-xs text-gray-500 mt-1">© 2026 razoesports.com[span_27](start_span)[span_27](end_span)[span_28](start_span)[span_28](end_span) All rights reserved.</p>
             </div>
             <div class="flex items-center space-x-6 text-gray-400">
-                <a href="https://instagram.com/razo_esp" target="_blank" class="hover:text-gold-400 transition text-xl"><i class="fa-brands fa-instagram"></i></a>
-                <a href="mailto:razoesportsofficial@gmail.com" class="hover:text-gold-400 transition text-xl"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://instagram.com/razo_esp" target="_blank" class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-black transition text-lg"><i class="fa-brands fa-instagram"></i></a>
+                <a href="mailto:razoesportsofficial@gmail.com" class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 hover:bg-gold-500 hover:text-black transition text-lg"><i class="fa-solid fa-envelope"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- Mobile Menu Script -->
+    <!-- Interactive Scripts -->
     <script>
+        // Mobile Menu Toggle
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
         btn.addEventListener('click', () => {
             menu.classList.toggle('hidden');
         });
+
+        // Form Submission Interaction Handler
+        function handleFormSubmit(event) {
+            // Allows normal mailto action while showing user confirmation alert
+            const alertBox = document.getElementById('form-success-alert');
+            alertBox.classList.remove('hidden');
+            setTimeout(() => {
+                alertBox.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
     </script>
 </body>
 </html>
